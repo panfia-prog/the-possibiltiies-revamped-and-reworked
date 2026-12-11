@@ -57,12 +57,12 @@ public class PaperReviewService {
 
     @Transactional(readOnly = true)
     public Queue<Paper> pendingQueue() {
-        return new ArrayDeque<>(paperRepository.findByStatusOrderBySubmittedAtAsc(PaperStatus.PENDING));
+        return new ArrayDeque<>(paperRepository.findByStatusOrderBySubmittedAtAsc(PaperStatus.PENDING)); //papers are in FIFO order and it returns as a queue
     }
 
     @Transactional(readOnly = true)
     public Queue<Paper> pendingQueueForDepartment(Department department) {
-        List<Paper> deptPending = paperRepository.findByStatusAndDepartment(PaperStatus.PENDING, department)
+        List<Paper> deptPending = paperRepository.findByStatusAndDepartment(PaperStatus.PENDING, department) //papers are in FIFO order
                 .stream()
                 .sorted(Comparator.comparing(Paper::getSubmittedAt, Comparator.nullsLast(Comparator.naturalOrder())))
                 .toList();

@@ -220,7 +220,7 @@ public class SubmissionsView extends VerticalLayout {
         Queue<Paper> queue = (activeAdmin != null && activeAdmin.isPresent()
                 && activeAdmin.get().getAdminType() == AdminType.PROFESSOR_ADVISER
                 && activeAdmin.get().getDepartment() != null)
-                ? paperReviewService.pendingQueueForDepartment(activeAdmin.get().getDepartment())
+                ? paperReviewService.pendingQueueForDepartment(activeAdmin.get().getDepartment()) //gets the queue and shows it in FIFO order
                 : paperReviewService.pendingQueue();
 
         List<Paper> items = new ArrayList<>(queue);

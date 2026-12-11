@@ -171,6 +171,7 @@ public class ArchiveView extends VerticalLayout {
         }).setHeader("View Paper").setAutoWidth(true);
     }
 
+    //this uses same filters as browse view
     private void applyFilters() {
         List<Paper> filtered = new ArrayList<>(paperService.findAll().stream()
                 .filter(p -> p.getStatus() == PaperStatus.ARCHIVED)
