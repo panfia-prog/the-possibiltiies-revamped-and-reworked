@@ -211,6 +211,7 @@ public class DashboardView extends VerticalLayout {
         emptyMessage.setVisible(sorted.isEmpty());
     }
 
+    //this uses same filters as browse view
     private void applyFilters() {
         List<Paper> filtered;
         Integer fromYear = yearFrom.getValue();

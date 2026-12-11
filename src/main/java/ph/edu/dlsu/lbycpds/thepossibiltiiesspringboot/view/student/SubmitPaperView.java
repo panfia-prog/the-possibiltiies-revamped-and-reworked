@@ -316,7 +316,7 @@ public class SubmitPaperView extends VerticalLayout implements BeforeEnterObserv
             paper.setCallNumber(candidateCallNumber);
             paper.setPdfPath(savedPdfPath);
 
-            paperReviewService.submit(paper, student.get().getEmail());
+            paperReviewService.submit(paper, student.get().getEmail()); // submits to the queue, which uses the submitted time
 
             statusBanner.setText("Submitted \"" + paper.getTitle() + "\" — Pending review.");
             statusBanner.setVisible(true);

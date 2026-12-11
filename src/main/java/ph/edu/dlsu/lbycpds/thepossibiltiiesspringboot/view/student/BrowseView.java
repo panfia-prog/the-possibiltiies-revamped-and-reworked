@@ -136,6 +136,7 @@ public class BrowseView extends VerticalLayout implements BeforeEnterObserver {
         showResults(sorted);
     }
 
+    // actual sorting code
     private void applyFilters() {
         List<Paper> filteredPapers;
         Integer fromYear = yearFrom.getValue();
@@ -149,7 +150,7 @@ public class BrowseView extends VerticalLayout implements BeforeEnterObserver {
                 effectiveFrom = effectiveTo;
                 effectiveTo = temp;
             }
-            filteredPapers = new ArrayList<>(paperService.findByYearRange(effectiveFrom, effectiveTo));
+            filteredPapers = new ArrayList<>(paperService.findByYearRange(effectiveFrom, effectiveTo)); //this uses the B+ Tree
         } else {
             filteredPapers = new ArrayList<>(paperService.findPublicCatalog());
         }
@@ -180,6 +181,7 @@ public class BrowseView extends VerticalLayout implements BeforeEnterObserver {
         showResults(sortPapers(filteredPapers));
     }
 
+    //this section uses the merge sort
     private List<Paper> sortPapers(List<Paper> papers) {
         String selectedSort = sortOrderBox.getValue();
         if (SORT_YEAR_DESC.equals(selectedSort)) {
